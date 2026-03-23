@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  /* This animation makes the logo grow until it covers everything */
+  .animate-logo-fullscreen {
+    animation: zoomToWhite 2.2s forwards ease-in;
+  }
+  @layer base {
+  /* This prevents the text cursor (I-beam) from appearing everywhere */
+  body {
+    @apply select-none cursor-default;
+  }
+
+  /* This allows users to still type in Inputs or Textareas */
+  input, textarea {
+    @apply select-text cursor-text;
+  }
+}
+
+/* Custom utility if you only want to apply it to specific parts */
+.no-cursor-blink {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+/* Dynamic Background Blob Animation */
+  @keyframes pulse-soft {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  /* Animated Gradient Text Effect */
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-move 3s ease infinite;
+  }
+
+  @keyframes gradient-move {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+
+  @keyframes zoomToWhite {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    /* Between 80% and 100%, it zooms rapidly to fill the screen */
+    80% {
+      opacity: 1;
+      transform: scale(1.5);
+    }
+    100% {
+      transform: scale(12); /* Massive zoom to create white transition */
+      opacity: 0;
+    }
+  }
+
+  /* Smoothly hide the text as the logo zooms */
+  .animate-fade-out {
+    animation: fadeOutText 2s forwards ease-in-out;
+  }
+
+  @keyframes fadeOutText {
+    0% { opacity: 1; }
+    70% { opacity: 0.5; }
+    100% { opacity: 0; }
+  }
+
+  /* Utility to hide mouse cursor */
+  .cursor-none {
+    cursor: none;
+  }
+}
+
